@@ -1,0 +1,1335 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feito com Amor | Confeitaria artesanal</title>
+  <meta name="description" content="Feito com Amor Confeitaria: conheça nossas criações e fale com a gente sobre encomendas.">
+  <meta name="theme-color" content="#211F25">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://merchant-assets.pede.ai">
+  <style>
+    :root {
+      --paper:#fbf8f1;
+      --ink:#252525;
+      --accent:#7b5742;
+      --accent2:#d6a06a;
+      --soft:#eee6da;
+      --display:Georgia,serif;
+      --body:Arial,sans-serif;
+      --radius:22px;
+    }
+
+    * {
+      box-sizing:border-box;
+    }
+
+    html {
+      scroll-behavior:smooth;
+    }
+
+    body {
+      margin:0;
+      background:var(--paper);
+      color:var(--ink);
+      font-family:var(--body);
+      font-size:16px;
+      line-height:1.6;
+    }
+
+    a {
+      color:inherit;
+    }
+
+    img {
+      display:block;
+      max-width:100%;
+    }
+
+    .wrap {
+      width:min(1160px,calc(100% - 44px));
+      margin-inline:auto;
+    }
+
+    .skip {
+      position:absolute;
+      left:-9999px;
+      top:auto;
+      background:#fff;
+      color:#111;
+      padding:10px;
+      z-index:999;
+    }
+
+    .skip:focus {
+      left:12px;
+      top:12px;
+    }
+
+    .topline {
+      padding:9px 20px;
+      text-align:center;
+      font-size:11px;
+      letter-spacing:.13em;
+      text-transform:uppercase;
+      background:var(--ink);
+      color:var(--paper);
+    }
+
+    header {
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:color-mix(in srgb,var(--paper) 92%,transparent);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent);
+    }
+
+    .nav {
+      min-height:82px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+
+    .wordmark {
+      display:flex;
+      flex-direction:column;
+      text-decoration:none;
+      line-height:1.05;
+    }
+
+    .wordmark strong {
+      font-family:var(--display);
+      font-size:27px;
+      letter-spacing:-.04em;
+    }
+
+    .wordmark small {
+      font-size:9px;
+      letter-spacing:.2em;
+      text-transform:uppercase;
+      margin-top:6px;
+    }
+
+    .navlinks {
+      display:flex;
+      align-items:center;
+      gap:27px;
+    }
+
+    .navlinks a {
+      text-decoration:none;
+      font-size:13px;
+      letter-spacing:.03em;
+    }
+
+    .navlinks a:hover {
+      text-decoration:underline;
+      text-underline-offset:5px;
+    }
+
+    .nav-cta,.button {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-height:48px;
+      padding:0 23px;
+      border-radius:999px;
+      text-decoration:none;
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:.04em;
+      border:1px solid var(--accent);
+      background:var(--accent);
+      color:white;
+      transition:transform .2s ease,background .2s ease;
+    }
+
+    .nav-cta:hover,.button:hover {
+      transform:translateY(-2px);
+      background:var(--ink);
+      border-color:var(--ink);
+    }
+
+    .button.secondary {
+      background:transparent;
+      color:var(--ink);
+      border-color:color-mix(in srgb,var(--ink) 35%,transparent);
+    }
+
+    .button.secondary:hover {
+      background:var(--ink);
+      color:white;
+    }
+
+    .menu-toggle {
+      display:none;
+      background:transparent;
+      border:1px solid currentColor;
+      border-radius:50%;
+      width:44px;
+      height:44px;
+      font-size:19px;
+      color:var(--ink);
+    }
+
+    .eyebrow {
+      font-size:10px;
+      letter-spacing:.2em;
+      text-transform:uppercase;
+      font-weight:700;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .eyebrow:before {
+      content:"";
+      width:24px;
+      height:1px;
+      background:currentColor;
+    }
+
+    .hero {
+      padding:70px 0 76px;
+      overflow:hidden;
+    }
+
+    .hero-grid {
+      display:grid;
+      grid-template-columns: .93fr 1.07fr;
+      gap:64px;
+      align-items:center;
+    }
+
+    .hero h1 {
+      font-family:var(--display);
+      font-size:clamp(44px,6vw,78px);
+      line-height:.98;
+      letter-spacing:-.055em;
+      font-weight:500;
+      margin:22px 0 22px;
+      max-width:650px;
+    }
+
+    .hero p {
+      font-size:17px;
+      line-height:1.7;
+      max-width:480px;
+      color:color-mix(in srgb,var(--ink) 76%,transparent);
+      margin:0 0 27px;
+    }
+
+    .actions {
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+    }
+
+    .hero-photo {
+      position:relative;
+      min-height:530px;
+      border-radius:var(--radius);
+      overflow:hidden;
+      background:var(--soft);
+    }
+
+    .hero-photo img {
+      width:100%;
+      height:100%;
+      min-height:530px;
+      object-fit:cover;
+    }
+
+    .photo-note {
+      position:absolute;
+      bottom:13px;
+      left:13px;
+      background:rgba(255,255,255,.9);
+      color:#333;
+      border-radius:99px;
+      padding:7px 12px;
+      font-size:9px;
+      letter-spacing:.02em;
+    }
+
+    .intro {
+      padding:80px 0;
+      display:grid;
+      grid-template-columns:.7fr 1.3fr;
+      gap:60px;
+      align-items:start;
+      border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);
+    }
+
+    .intro h2,.section-head h2 {
+      font-family:var(--display);
+      font-size:clamp(34px,4vw,54px);
+      line-height:1.06;
+      letter-spacing:-.04em;
+      font-weight:500;
+      margin:15px 0;
+    }
+
+    .intro p {
+      font-size:18px;
+      line-height:1.8;
+      max-width:670px;
+      margin:8px 0;
+      color:color-mix(in srgb,var(--ink) 78%,transparent);
+    }
+
+    .proof {
+      display:inline-flex;
+      margin-top:20px;
+      padding:10px 15px;
+      border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);
+      border-radius:999px;
+      font-size:11px;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+    }
+
+    .gallery {
+      padding:82px 0;
+      background:var(--soft);
+    }
+
+    .section-head {
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:30px;
+      margin-bottom:35px;
+    }
+
+    .section-head p {
+      max-width:340px;
+      font-size:14px;
+      color:color-mix(in srgb,var(--ink) 72%,transparent);
+      margin:0 0 7px;
+    }
+
+    .cards {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+
+    .product-card {
+      background:var(--paper);
+      border-radius:var(--radius);
+      overflow:hidden;
+      min-width:0;
+    }
+
+    .product-card figure {
+      margin:0;
+      height:300px;
+      position:relative;
+      overflow:hidden;
+      background:var(--soft);
+    }
+
+    .product-card img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:transform .55s ease;
+    }
+
+    .product-card:hover img {
+      transform:scale(1.04);
+    }
+
+    .product-card figcaption {
+      position:absolute;
+      bottom:10px;
+      left:10px;
+      background:rgba(255,255,255,.91);
+      border-radius:20px;
+      padding:5px 9px;
+      font-size:9px;
+      color:#333;
+    }
+
+    .product-card .card-body {
+      padding:22px 22px 25px;
+    }
+
+    .product-card h3 {
+      font-family:var(--display);
+      font-weight:500;
+      font-size:25px;
+      line-height:1.15;
+      margin:0 0 8px;
+    }
+
+    .product-card p {
+      font-size:13px;
+      color:color-mix(in srgb,var(--ink) 75%,transparent);
+      margin:0;
+    }
+
+    .order {
+      padding:84px 0;
+    }
+
+    .order-box {
+      padding:54px 58px;
+      border-radius:calc(var(--radius) + 12px);
+      background:var(--accent);
+      color:white;
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:40px;
+      align-items:center;
+    }
+
+    .order-box h2 {
+      font-family:var(--display);
+      font-size:clamp(34px,4vw,52px);
+      font-weight:500;
+      line-height:1.04;
+      letter-spacing:-.04em;
+      margin:8px 0 13px;
+    }
+
+    .order-box p {
+      max-width:600px;
+      color:rgba(255,255,255,.82);
+      margin:0;
+    }
+
+    .order-box .button {
+      background:var(--paper);
+      color:var(--ink);
+      border-color:var(--paper);
+      white-space:nowrap;
+    }
+
+    .order-box .button:hover {
+      background:var(--ink);
+      color:white;
+      border-color:var(--ink);
+    }
+
+    footer {
+      padding:35px 0 28px;
+      border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);
+    }
+
+    .footer-row {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+
+    .footer-meta {
+      font-size:11px;
+      color:color-mix(in srgb,var(--ink) 68%,transparent);
+    }
+
+    .footer-links {
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    .footer-links a {
+      font-size:11px;
+      text-decoration:none;
+    }
+
+    .footer-links a:hover {
+      text-decoration:underline;
+    }
+
+    .legal-note {
+      text-align:center;
+      font-size:9px;
+      color:color-mix(in srgb,var(--ink) 55%,transparent);
+      margin-top:23px;
+    }
+
+
+    @media(max-width:800px) {
+      .wrap {
+        width:min(100% - 32px,620px);
+      }
+
+      .nav {
+        min-height:72px;
+      }
+
+      .menu-toggle {
+        display:block;
+      }
+
+      .navlinks {
+        display:none;
+        position:absolute;
+        top:72px;
+        left:0;
+        right:0;
+        background:var(--paper);
+        padding:20px 22px 26px;
+        border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent);
+        flex-direction:column;
+        align-items:stretch;
+        gap:17px;
+      }
+
+      .navlinks.open {
+        display:flex;
+      }
+
+      .navlinks a {
+        font-size:15px;
+      }
+
+      .nav-cta {
+        display:none;
+      }
+
+      .hero {
+        padding:45px 0 55px;
+      }
+
+      .hero-grid {
+        grid-template-columns:1fr;
+        gap:32px;
+      }
+
+      .hero h1 {
+        font-size:clamp(42px,12vw,60px);
+        max-width:560px;
+      }
+
+      .hero p {
+        font-size:16px;
+      }
+
+      .hero-photo,.hero-photo img {
+        min-height:390px;
+        height:390px;
+      }
+
+      .intro {
+        padding:58px 0;
+        grid-template-columns:1fr;
+        gap:15px;
+      }
+
+      .intro p {
+        font-size:16px;
+      }
+
+      .gallery {
+        padding:60px 0;
+      }
+
+      .section-head {
+        align-items:start;
+        flex-direction:column;
+        gap:8px;
+      }
+
+      .cards {
+        grid-template-columns:1fr 1fr;
+        gap:13px;
+      }
+
+      .product-card figure {
+        height:230px;
+      }
+
+      .product-card .card-body {
+        padding:17px;
+      }
+
+      .product-card h3 {
+        font-size:22px;
+      }
+
+      .order {
+        padding:60px 0;
+      }
+
+      .order-box {
+        grid-template-columns:1fr;
+        padding:35px 28px;
+        gap:24px;
+      }
+
+      .order-box .button {
+        justify-self:start;
+      }
+
+      .footer-row {
+        align-items:flex-start;
+        flex-direction:column;
+        gap:14px;
+      }
+    }
+
+    @media(max-width:480px) {
+      .cards {
+        grid-template-columns:1fr;
+      }
+
+      .product-card figure {
+        height:280px;
+      }
+
+      .hero-photo,.hero-photo img {
+        min-height:330px;
+        height:330px;
+      }
+
+      .actions .button {
+        width:100%;
+      }
+
+      .order-box {
+        padding:31px 23px;
+      }
+    }
+
+    @media(max-width:800px) {
+      .hero h1 {
+        font-size:clamp(36px,10vw,48px);
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior:auto;
+      }
+
+      *,*::before,*::after {
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        transition-duration:.01ms!important;
+      }
+    }
+
+    :focus-visible {
+      outline:3px solid var(--accent2);
+      outline-offset:4px;
+    }
+
+    :root {
+      --paper:#211F25;
+      --ink:#F2E8D7;
+      --accent:#C5DE65;
+      --accent2:#E59B87;
+      --soft:#343139;
+      --display:'Arial Black',Impact,Arial,sans-serif;
+      --body:Arial,sans-serif;
+      --radius:4px;
+    }
+
+    body {
+      background:#211F25;
+      color:#F2E8D7;
+    }
+
+    .topline {
+      background:#C5DE65;
+      color:#211F25;
+    }
+
+    .wordmark strong {
+      font-family:'Arial Black',Arial,sans-serif;
+      font-size:22px;
+      letter-spacing:-.06em;
+    }
+
+    .wordmark small {
+      color:#C5DE65;
+    }
+
+    .navlinks a {
+      color:#F2E8D7;
+    }
+
+    .menu-toggle {
+      color:#F2E8D7;
+    }
+
+    .navlinks {
+      color:#F2E8D7;
+    }
+
+    .navlinks.open {
+      background:#211F25;
+    }
+
+    .hero {
+      background:radial-gradient(circle at 88% 20%,#3a373e 0,transparent 34%);
+      padding-top:82px;
+    }
+
+    .hero-grid {
+      grid-template-columns:1.05fr .95fr;
+      gap:40px;
+    }
+
+    .hero h1 {
+      font-family:'Arial Black',Arial,sans-serif;
+      text-transform:uppercase;
+      font-size:clamp(48px,6.8vw,88px);
+      line-height:.88;
+      letter-spacing:-.075em;
+    }
+
+    .hero p {
+      color:rgba(242,232,215,.8);
+    }
+
+    .hero-photo {
+      border-radius:4px 48% 4px 4px;
+      border:1px solid #5b5660;
+      min-height:545px;
+    }
+
+    .hero-photo img {
+      min-height:545px;
+      filter:saturate(.82);
+    }
+
+    .eyebrow:before {
+      background:#C5DE65;
+    }
+
+    .intro {
+      border-color:#4b464e;
+    }
+
+    .proof {
+      border-color:#C5DE65;
+      color:#C5DE65;
+    }
+
+    .gallery {
+      background:#343139;
+    }
+
+    .product-card {
+      background:#211F25;
+      border:1px solid #56505a;
+      border-radius:4px;
+    }
+
+    .product-card h3 {
+      font-family:Georgia,serif;
+    }
+
+    .product-card p {
+      color:rgba(242,232,215,.73);
+    }
+
+    .order-box {
+      background:#C5DE65;
+      color:#211F25;
+      border-radius:4px 4px 80px 4px;
+    }
+
+    .order-box p {
+      color:rgba(33,31,37,.78);
+    }
+
+    .order-box .button {
+      background:#211F25;
+      color:#F2E8D7;
+      border-color:#211F25;
+    }
+
+    .order-box .button:hover {
+      background:#F2E8D7;
+      color:#211F25;
+    }
+
+    .button,.nav-cta {
+      color:#211F25;
+    }
+
+    .button:hover,.nav-cta:hover {
+      background:#F2E8D7;
+      color:#211F25;
+      border-color:#F2E8D7;
+    }
+
+    .footer-meta {
+      color:rgba(242,232,215,.7);
+    }
+
+    .footer-links a {
+      color:#F2E8D7;
+    }
+
+    footer {
+      border-color:#4b464e;
+    }
+
+    .gato-hero {
+      overflow:hidden;
+      background:#211F25;
+      color:#F2E8D7;
+      padding:65px 0 70px;
+    }
+
+    .gato-cover {
+      position:relative;
+      min-height:620px;
+      display:grid;
+      grid-template-columns:1fr .85fr;
+      align-items:center;
+      gap:22px;
+    }
+
+    .gato-headline {
+      position:relative;
+      z-index:2;
+    }
+
+    .gato-word {
+      font:900 clamp(66px,10vw,138px)/.75 'Arial Black',Impact,sans-serif;
+      letter-spacing:-.1em;
+      text-transform:uppercase;
+      color:#F2E8D7;
+    }
+
+    .gato-word span {
+      display:block;
+      color:#C5DE65;
+      padding-left:13%;
+    }
+
+    .gato-hero p {
+      max-width:420px;
+      color:#ddd2c4;
+      line-height:1.75;
+      margin:28px 0;
+    }
+
+    .gato-cover figure {
+      margin:0;
+      height:550px;
+      position:relative;
+      overflow:visible;
+    }
+
+    .gato-slice {
+      position:absolute;
+      inset:0;
+      opacity:0;
+      clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+      z-index:1;
+    }
+
+    .gato-slice img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:3px 45% 3px 3px;
+      filter:saturate(.8);
+    }
+
+    .gato-slice.is-active {
+      opacity:1;
+      z-index:2;
+      animation:gato-slice-enter .65s cubic-bezier(.2,.75,.25,1) both;
+    }
+
+    .gato-slice.is-leaving {
+      z-index:3;
+      opacity:1;
+      animation:gato-slice-fall 1s cubic-bezier(.55,.05,.85,.45) both;
+    }
+
+    @keyframes gato-slice-enter {
+      from {
+        opacity:0;
+        transform:translateY(-12px) scale(1.025);
+      }
+
+      to {
+        opacity:1;
+        transform:translateY(0) scale(1);
+      }
+    }
+
+    @keyframes gato-slice-fall {
+      0%,18% {
+        clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+        transform:translate(0,0) rotate(0);
+      }
+
+      30% {
+        clip-path:polygon(0 0,100% 0,100% 100%,62% 100%,50% 78%,38% 100%,0 100%);
+        transform:translate(2px,4px) rotate(1deg);
+      }
+
+      100% {
+        clip-path:polygon(0 0,100% 0,100% 100%,62% 100%,50% 78%,38% 100%,0 100%);
+        transform:translate(16px,calc(100% + 120px)) rotate(5deg);
+      }
+    }
+
+    .gato-tag {
+      position:absolute;
+      z-index:4;
+      right:-15px;
+      bottom:25px;
+      background:#C5DE65;
+      color:#211F25;
+      padding:15px 17px;
+      transform:rotate(-5deg);
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+    }
+
+    .gato-categories {
+      padding:70px 0;
+      background:#343139;
+    }
+
+    .gato-cat-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+    }
+
+    .gato-cat,
+    .gato-work .product-card,
+    .order-box,
+    .gato-carousel {
+      transform-style:preserve-3d;
+      transition:transform .22s ease,box-shadow .25s ease,border-color .25s ease;
+      will-change:transform;
+    }
+
+    .gato-cat {
+      padding:32px;
+      border:1px solid #625b66;
+      min-height:210px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+
+    .tilt-3d.is-tilting {
+      transform:perspective(950px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateZ(var(--tilt-z,12px));
+      box-shadow:12px 18px 32px rgba(0,0,0,.24);
+    }
+
+    .gato-cat.is-tilting {
+      border-color:#C5DE65;
+    }
+
+    .gato-cat strong {
+      font:500 clamp(30px,4vw,48px)/1 Georgia,serif;
+    }
+
+    .gato-cat span {
+      color:#C5DE65;
+      font-size:10px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+    }
+
+    .gato-work {
+      padding:76px 0;
+      background:#211F25;
+    }
+
+    .gato-work .cards {
+      grid-template-columns:1fr 1fr 1fr;
+    }
+
+    .gato-work .product-card {
+      border-color:#5a535f;
+    }
+
+    .gato-work .product-card figure {
+      height:290px;
+    }
+
+    .gato-work .section-head p {
+      color:#c9c0b5;
+    }
+
+    @media(max-width:800px) {
+      .gato-cover {
+        grid-template-columns:1fr;
+        min-height:auto;
+      }
+
+      .gato-cover figure {
+        height:390px;
+      }
+
+      .gato-cat-grid {
+        grid-template-columns:1fr 1fr;
+      }
+
+      .gato-work .cards {
+        grid-template-columns:1fr 1fr;
+      }
+    }
+
+    @media(max-width:480px) {
+      .gato-cover figure {
+        height:320px;
+      }
+
+      .gato-cat-grid,.gato-work .cards {
+        grid-template-columns:1fr;
+      }
+    }
+
+
+    html.scroll-reveal-ready [data-reveal] {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    html.scroll-reveal-ready [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html.scroll-reveal-ready [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .gato-slice,
+      .gato-slice.is-active,
+      .gato-slice.is-leaving {
+        animation:none;
+      }
+
+      .gato-slice.is-active {
+        opacity:1;
+      }
+
+      .tilt-3d,
+      .tilt-3d.is-tilting {
+        transform:none;
+        transition:none;
+        box-shadow:none;
+      }
+    }
+
+  
+    /* Identidade visual Feito com Amor */
+    :root {
+      --paper:#fff9f3;
+      --ink:#3b2a27;
+      --accent:#9b5264;
+      --accent2:#d9ad78;
+      --soft:#f3e6dc;
+      --display:Georgia,serif;
+      --body:Arial,sans-serif;
+      --radius:20px;
+    }
+    body { background:#fff9f3; color:#3b2a27; }
+    .topline { background:#6c3e43; color:#fff9f3; }
+    .wordmark strong { font-family:Georgia,serif; font-size:25px; letter-spacing:-.035em; }
+    .wordmark small { color:#9b5264; }
+    .navlinks a,.menu-toggle { color:#3b2a27; }
+    .navlinks.open { background:#fff9f3; }
+    .hero { background:radial-gradient(circle at 88% 20%,#f4e4da 0,transparent 38%); }
+    .hero h1,.gato-word { font-family:Georgia,serif; letter-spacing:-.065em; }
+    .hero p,.gato-hero p { color:rgba(59,42,39,.78); }
+    .hero-photo { border-color:#e6cfc1; }
+    .hero-photo img { filter:none; }
+    .eyebrow:before { background:#9b5264; }
+    .intro,footer { border-color:#e4d3c9; }
+    .proof { border-color:#9b5264; color:#824252; }
+    .gato-hero { background:#fff9f3; color:#3b2a27; }
+    .gato-word { color:#6c3e43; }
+    .gato-word span { color:#9b5264; }
+    .gato-slice img { filter:none; }
+    .gato-tag { background:#fff9f3; color:#6c3e43; }
+    .gato-categories,.gallery { background:#f3e6dc; }
+    .gato-cat { border-color:#d9bdb0; }
+    .gato-cat span { color:#9b5264; }
+    .gato-cat strong { color:#4b302e; }
+    .gato-work { background:#fff9f3; }
+    .gato-work .product-card,.product-card { background:#fffdfb; border-color:#e6d2c6; }
+    .product-card p { color:rgba(59,42,39,.76); }
+    .product-card figcaption { background:rgba(255,253,251,.94); color:#3b2a27; }
+    .gato-work .section-head p { color:#6a5550; }
+    .order-box { background:#9b5264; color:#fff9f3; }
+    .order-box p { color:rgba(255,249,243,.88); }
+    .order-box .button { background:#fff9f3; color:#6c3e43; border-color:#fff9f3; }
+    .order-box .button:hover { background:#6c3e43; color:#fff9f3; border-color:#6c3e43; }
+    .button,.nav-cta { background:#9b5264; color:#fff9f3; border-color:#9b5264; }
+    .button:hover,.nav-cta:hover { background:#6c3e43; color:#fff9f3; border-color:#6c3e43; }
+    .button.secondary { color:#3b2a27; border-color:#a98c80; }
+    .footer-meta,.footer-links a { color:#5e4944; }
+    @media(max-width:800px) {
+      .gato-cover { grid-template-columns:1fr; }
+    }
+
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="topline">FEITO COM AMOR <span aria-hidden="true">·</span> CONFEITARIA ARTESANAL</div>
+
+  <header>
+    <div class="wrap nav">
+      <span class="wordmark"><strong>Feito com Amor</strong><small>CONFEITARIA ARTESANAL</small></span>
+
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+
+      <nav id="main-nav" class="navlinks" aria-label="Navegação principal"><a href="#sobre" >Nossa história</a><a href="#vitrine">Galeria</a><a href="#encomendas" >Pedidos</a><a href="https://www.instagram.com/feitocomamorconfeitaria/" target="_blank" rel="noopener">Instagram ↗</a></nav>
+
+      <a class="nav-cta" href="https://www.instagram.com/feitocomamorconfeitaria/" target="_blank" rel="noopener">Conheça nosso Instagram ↗</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="gato-hero" id="inicio">
+      <div class="wrap gato-cover">
+        <div class="gato-headline">
+          <div class="eyebrow">Confeitaria artesanal</div>
+
+          <div class="gato-word">FEITO<span>COM AMOR</span></div>
+
+          <p>Bolos, doces e momentos especiais preparados com carinho. Conheça algumas criações da Feito com Amor e fale com a gente pelo Instagram.</p>
+
+          <div class="actions"><a class="button" href="https://www.instagram.com/feitocomamorconfeitaria/" target="_blank" rel="noopener">Conheça nosso Instagram ↗</a></div>
+        </div>
+
+        <figure class="gato-carousel" aria-label="Galeria de confeitaria">
+          <div class="gato-slice is-active"><img src="https://images.unsplash.com/photo-1773366906258-d657466ad76c?auto=format&amp;fit=crop&amp;w=1500&amp;q=82" alt="Fotografia demonstrativa de bolo decorado" fetchpriority="high"></div>
+          <div class="gato-slice"><img src="https://images.unsplash.com/photo-1676141551576-e4a2c2e5bad6?auto=format&amp;fit=crop&amp;w=1100&amp;q=82" alt="Bolo com cobertura de chocolate e morangos" loading="lazy"></div>
+          <div class="gato-slice"><img src="https://images.unsplash.com/photo-1624893235207-1408ecb9b271?auto=format&amp;fit=crop&amp;w=1100&amp;q=82" alt="Bolo branco com cobertura rosa e frutas" loading="lazy"></div>
+
+          <figcaption class="gato-tag">Feito com carinho</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="gato-categories" id="sobre">
+      <div class="wrap gato-cat-grid">
+        <div class="gato-cat"><span>01 / Nossa essência</span><strong>Confeitaria artesanal</strong></div>
+
+        <div class="gato-cat"><span>02 / Para celebrar</span><strong>Bolos e doces</strong></div>
+
+        <div class="gato-cat"><span>03 / Seu momento</span><strong>Encomendas especiais</strong></div>
+
+        <div class="gato-cat"><span>Feito com amor</span><strong>Cada detalhe preparado com carinho.</strong></div>
+      </div>
+    </section>
+
+    <section class="gato-work" id="vitrine">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Um pouco do nosso trabalho</div>
+
+            <h2>Um pedacinho de doçura.</h2>
+          </div>
+
+          <p>Veja algumas criações. Para consultar cardápio, sabores e disponibilidade, fale diretamente com a confeitaria.</p>
+        </div>
+
+        <div class="cards">
+          <article class="product-card">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1597917395752-07651a302082?auto=format&amp;fit=crop&amp;w=1100&amp;q=82" alt="Confeitaria artesanal — fotografia demonstrativa" loading="lazy" decoding="async">
+
+              <figcaption>Imagem ilustrativa</figcaption>
+            </figure>
+
+            <div class="card-body">
+              <h3>Confeitaria artesanal</h3>
+
+              <p>Bolos preparados para adoçar encontros e comemorações.</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1536599524557-5f784dd53282?auto=format&amp;fit=crop&amp;w=1100&amp;q=82" alt="Bolos e doces — fotografia demonstrativa" loading="lazy" decoding="async">
+
+              <figcaption>Imagem ilustrativa</figcaption>
+            </figure>
+
+            <div class="card-body">
+              <h3>Bolos e doces</h3>
+
+              <p>Doces feitos para compartilhar momentos especiais.</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1688324202788-73fb7bd927bb?auto=format&amp;fit=crop&amp;w=1100&amp;q=82" alt="Encomenda especial — imagem ilustrativa" loading="lazy" decoding="async">
+
+              <figcaption>Imagem ilustrativa</figcaption>
+            </figure>
+
+            <div class="card-body">
+              <h3>Criações personalizadas</h3>
+
+              <p>Ideias personalizadas para celebrar do seu jeito.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="order" id="encomendas">
+      <div class="wrap">
+        <div class="order-box">
+          <div>
+            <div class="eyebrow">Vamos conversar</div>
+
+            <h2>Vamos adoçar seu momento?</h2>
+
+            <p>Conte qual ocasião quer celebrar e fale com a gente pelo Instagram. Cardápio, valores e disponibilidade são confirmados por mensagem.</p>
+          </div>
+
+          <a class="button" href="https://www.instagram.com/feitocomamorconfeitaria/" target="_blank" rel="noopener">Conheça nosso Instagram ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <div class="footer-meta"><strong>Feito com Amor Confeitaria</strong><br>Atendimento e encomendas pelo Instagram</div>
+
+        <div class="footer-links"><a href="https://www.instagram.com/feitocomamorconfeitaria/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.instagram.com/feitocomamorconfeitaria/" target="_blank" rel="noopener">Conheça nosso Instagram ↗</a><a href="#inicio">Voltar ao topo ↑</a></div>
+      </div>
+
+      <div class="legal-note">Protótipo para apresentação. As fotografias são ilustrativas e devem ser substituídas por imagens autorizadas da confeitaria.</div>
+    </div>
+  </footer>
+
+  <script>const toggle=document.querySelector('.menu-toggle');const nav=document.querySelector('#main-nav');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');toggle.textContent=open?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Abrir menu');toggle.textContent='☰'}));</script>
+  <script>
+    (() => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const targets = document.querySelectorAll('.gato-cat, .gato-work .product-card, .order-box, .gato-carousel');
+
+      targets.forEach((target) => {
+        target.classList.add('tilt-3d');
+        const reset = () => {
+          target.classList.remove('is-tilting', 'is-pressed');
+          target.style.setProperty('--tilt-x', '0deg');
+          target.style.setProperty('--tilt-y', '0deg');
+          target.style.setProperty('--tilt-z', '0px');
+        };
+        const tilt = (event) => {
+          const rect = target.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - 0.5;
+          const y = (event.clientY - rect.top) / rect.height - 0.5;
+          target.style.setProperty('--tilt-x', `${-y * 10}deg`);
+          target.style.setProperty('--tilt-y', `${x * 10}deg`);
+        };
+
+        target.addEventListener('pointerenter', (event) => {
+          target.classList.add('is-tilting');
+          if (event.pointerType === 'mouse') tilt(event);
+        });
+        target.addEventListener('pointermove', tilt);
+        target.addEventListener('pointerdown', (event) => {
+          target.classList.add('is-tilting', 'is-pressed');
+          target.style.setProperty('--tilt-z', '24px');
+          tilt(event);
+        });
+        target.addEventListener('pointerup', () => {
+          target.classList.remove('is-pressed');
+          target.style.setProperty('--tilt-z', '12px');
+        });
+        target.addEventListener('pointercancel', reset);
+        target.addEventListener('pointerleave', reset);
+        target.addEventListener('focusin', () => target.classList.add('is-tilting'));
+        target.addEventListener('focusout', (event) => {
+          if (!target.contains(event.relatedTarget)) reset();
+        });
+      });
+    })();
+  </script>
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll('.gato-slice')];
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (slides.length < 2 || reduceMotion) return;
+
+      let activeIndex = 0;
+      const showNext = () => {
+        const leaving = slides[activeIndex];
+        const nextIndex = (activeIndex + 1) % slides.length;
+        const incoming = slides[nextIndex];
+        leaving.classList.remove('is-active');
+        leaving.classList.add('is-leaving');
+        incoming.classList.add('is-active');
+        activeIndex = nextIndex;
+        window.setTimeout(() => leaving.classList.remove('is-leaving'), 1020);
+      };
+
+      let timer = window.setInterval(showNext, 3000);
+      document.addEventListener('visibilitychange', () => {
+        window.clearInterval(timer);
+        if (!document.hidden) timer = window.setInterval(showNext, 3000);
+      });
+    })();
+  </script>
+  <script>
+    (() => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+      const elements = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6, p, img, button, .button, .nav-cta, .tile')].filter((element) => !element.closest('.gato-carousel'));
+      const groupCounts = new Map();
+      const baseDelay = (element) => {
+        if (element.matches('h1, h2, h3, h4, h5, h6')) return 0;
+        if (element.matches('p')) return 70;
+        if (element.matches('img')) return 130;
+        return 190;
+      };
+
+      elements.forEach((element) => {
+        const group = element.closest('section, header, footer, main') || document.body;
+        const index = groupCounts.get(group) || 0;
+        groupCounts.set(group, index + 1);
+        element.dataset.reveal = '';
+        element.style.setProperty('--reveal-delay', `${baseDelay(element) + Math.min(index * 35, 140)}ms`);
+      });
+
+      document.documentElement.classList.add('scroll-reveal-ready');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+
+      elements.forEach((element) => observer.observe(element));
+    })();
+  </script>
+  </body>
+</html>
